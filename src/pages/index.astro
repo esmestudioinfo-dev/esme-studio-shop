@@ -1,0 +1,489 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { products, categories } from '../data/products';
+
+const kits = products.filter((p) => p.price > 0);
+const freebie = products.find((p) => p.price === 0);
+
+const steps = [
+  { n: '01', title: 'Choose your kit', text: 'Pick the kit made for your kind of business, or grab the free feed planner to try one first.' },
+  { n: '02', title: 'Check out securely', text: 'Pay through Contra and you get a PDF with your Canva link straight away, no waiting.' },
+  { n: '03', title: 'Make it yours in Canva', text: 'Add your words, colours and photos with drag and drop. The layouts, spacing and type are already done for you.' },
+];
+
+const faqs = [
+  { q: 'Do I need design experience?', a: 'Not at all. If you can drag a photo into Canva and type over a headline, you can use these. The design decisions are already made, so you are only adding your content.' },
+  { q: 'What do I need to edit the templates?', a: 'A Canva account. Your purchase comes with a PDF containing the link, and the templates open straight into your own Canva so you can edit and save them there.' },
+  { q: 'Can I change the colours and fonts to match my brand?', a: 'Yes, everything is editable. The kits are designed around a timeless palette, but you can swap in your brand colours and fonts and the layouts still hold together.' },
+  { q: 'Are the photos included?', a: 'Yes. Every kit comes with demo photography already placed in the templates, so your feed looks finished even before you have your own photos.' },
+  { q: 'Do you offer refunds?', a: 'Because the templates are delivered instantly as a digital product, all sales are final. If something is not working the way you expected, email me and I will help you sort it out.' },
+  { q: 'Can I share the templates with someone else?', a: 'Each purchase is for your own business. Please do not share or resell the template link, so I can keep making new kits and updates.' },
+];
+---
+
+<Base>
+  <section class="hero wrap">
+    <div class="hero__copy">
+      <p class="eyebrow">Instagram Canva kits by Esmé Studio</p>
+      <h1>Templates so<br class="lg" /> good, <em>it looks like<br class="lg" /> you hired a<br class="lg" /> designer</em></h1>
+      <p class="hero__lede">
+        Timeless Canva templates that bring vintage charm and modern simplicity to your Instagram. Each kit comes with
+        demo photography and a full visual system built in, so you can spend your time running your business.
+      </p>
+      <div class="hero__ctas">
+        <a href="#shop" class="btn">Shop the kits</a>
+        <a href="/templates/free-instagram-feed-planner" class="btn btn--ghost">Get the free planner</a>
+      </div>
+    </div>
+    <img
+      class="hero__img"
+      src="/images/hero-phones.png"
+      alt="Three phones showing Esmé Studio Instagram templates"
+      width="490"
+      height="524"
+    />
+  </section>
+
+  <section class="strip">
+    <div class="wrap strip__inner">
+      <span>Made for Canva</span><span>75+ templates per kit</span><span>Demo photos included</span><span>No design skills needed</span><span>Free updates</span>
+    </div>
+  </section>
+
+  <section id="shop" class="shop wrap">
+    <div class="shop__head">
+      <div>
+        <h2>The kits</h2>
+        <p class="shop__sub">Each one is built around a different kind of business,<br />with the posts you actually need to share.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter templates">
+        <button class="filter is-active" data-filter="all">All</button>
+        {categories.map((c) => <button class="filter" data-filter={c}>{c}</button>)}
+      </div>
+    </div>
+    <div class="grid">
+      {kits.map((p) => <ProductCard product={p} />)}
+    </div>
+    <p class="empty" hidden>Nothing here yet, new kits are on the way.</p>
+
+    {freebie && (
+      <div class="freebie">
+        <div class="freebie__copy">
+          <p class="eyebrow">Free download</p>
+          <h3>Try Esmé Studio with the free {freebie.name}</h3>
+          <p>{freebie.description}</p>
+          <a href={`/templates/${freebie.slug}`} class="btn">Get it free</a>
+        </div>
+        <a href={`/templates/${freebie.slug}`} class="freebie__img">
+          <img src={freebie.image} alt={`${freebie.name} preview`} width="298" height="298" loading="lazy" />
+        </a>
+      </div>
+    )}
+  </section>
+
+  <section id="how-it-works" class="how wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>From <em>checkout</em> to your <em>first post</em></h2>
+    <ol class="steps">
+      {steps.map((s) => (
+        <li>
+          <span class="steps__n">{s.n}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="quote">
+    <div class="wrap quote__inner">
+      <p class="eyebrow">Built to outlast a trend cycle</p>
+      <p class="quote__text">
+        Trends come and go every few months. Esmé Studio kits are designed around a timeless core, so your feed still
+        looks right next year and you never have to rebrand your Instagram to keep up.
+      </p>
+      <p class="quote__sig">Serena, founder of Esmé Studio</p>
+    </div>
+  </section>
+
+  <section id="faq" class="faq wrap">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq__list">
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');
+  const cards = document.querySelectorAll<HTMLElement>('.card');
+  const empty = document.querySelector<HTMLElement>('.empty');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
+      let shown = 0;
+      cards.forEach((card) => {
+        const match = f === 'all' || card.dataset.category === f;
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    });
+  });
+</script>
+
+<style>
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 536px 1fr;
+    gap: 6px;
+    align-items: start;
+    padding-top: 74px;
+    padding-bottom: 80px;
+    min-height: 706px;
+  }
+  .hero__copy .eyebrow {
+    letter-spacing: 0.125em;
+  }
+  h1 {
+    font-size: 66.5px;
+    line-height: 1.245;
+    margin: 12px 0 22px;
+  }
+  h1 em {
+    font-style: italic;
+  }
+  .hero__lede {
+    max-width: 432px;
+    font-size: 15.9px;
+    line-height: 24.4px;
+  }
+  .hero__ctas {
+    display: flex;
+    gap: 10.6px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+  .hero__img {
+    width: 490px;
+    max-width: 100%;
+    height: auto;
+    margin-top: 13px;
+    justify-self: end;
+  }
+
+  /* Benefits strip */
+  .strip {
+    background: var(--sand);
+  }
+  .strip__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 30px;
+    min-height: 63.6px;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-style: italic;
+    font-size: 18.4px;
+    line-height: 21.8px;
+  }
+
+  /* Kits */
+  .shop {
+    padding-top: 93px;
+  }
+  .shop__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  h2 {
+    font-size: 59.3px;
+    line-height: 70px;
+  }
+  .shop__sub {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 22.25px;
+  }
+  .filters {
+    display: flex;
+    gap: 7.4px;
+    flex-wrap: wrap;
+    margin-bottom: 2px;
+  }
+  .filter {
+    height: 33.9px;
+    padding: 0 17.3px;
+    border-radius: 17px;
+    border: 1.38px solid transparent;
+    background: transparent;
+    color: var(--ink);
+    font: 500 11.66px/1 var(--sans);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .filter:hover {
+    border-color: var(--ink);
+  }
+  .filter.is-active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--cream);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 39px 28.6px;
+  }
+  .empty {
+    padding: 40px 0;
+  }
+
+  /* Free planner */
+  .freebie {
+    display: grid;
+    grid-template-columns: 537px 298px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    margin-top: 52px;
+    padding-right: 91px;
+  }
+  .freebie__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22.4px;
+    padding: 0 38px 0 40px;
+  }
+  .freebie__copy .eyebrow {
+    font-size: 11.4px;
+    letter-spacing: 0.102em;
+  }
+  .freebie h3 {
+    font-weight: 500;
+    font-size: 33.7px;
+    line-height: 39.8px;
+  }
+  .freebie__copy p:not(.eyebrow) {
+    font-size: 14.8px;
+    line-height: 22.9px;
+  }
+  .freebie__img img {
+    width: 298px;
+    height: 298px;
+    object-fit: cover;
+  }
+
+  /* How it works */
+  .how {
+    padding-top: 175px;
+    padding-bottom: 56px;
+  }
+  .how .eyebrow {
+    letter-spacing: 0.1035em;
+  }
+  .how h2 {
+    font-weight: 500;
+    margin-top: 7px;
+  }
+  .how h2 em {
+    font-style: italic;
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 44px 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, 315.8px);
+    justify-content: space-between;
+  }
+  .steps li {
+    border-top: 2px dashed #000;
+    padding-top: 23px;
+    min-height: 188px;
+  }
+  .steps__n {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-style: italic;
+    font-size: 14.8px;
+    line-height: 17.5px;
+  }
+  .steps h3 {
+    font-weight: 500;
+    font-size: 29px;
+    line-height: 34.3px;
+    margin: 10px 0 6px;
+  }
+  .steps p {
+    font-size: 14px;
+    line-height: 21.2px;
+  }
+
+  /* Quote */
+  .quote {
+    background: #7a1c12 url('/images/testimonial-bg.webp') center 42% / cover no-repeat;
+    color: var(--cream);
+    text-align: center;
+  }
+  .quote__inner {
+    min-height: 426px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  .quote .eyebrow {
+    letter-spacing: 0.116em;
+  }
+  .quote__text {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 39.2px;
+    line-height: 44.5px;
+    max-width: 830px;
+    margin: 18px 0 30px;
+  }
+  .quote__sig {
+    font-size: 13.1px;
+  }
+
+  /* FAQ */
+  .faq {
+    display: grid;
+    grid-template-columns: 296px 655px;
+    justify-content: space-between;
+    padding-top: 38px;
+    padding-bottom: 42px;
+  }
+  .faq h2 {
+    font-weight: 500;
+    font-style: italic;
+  }
+  .faq__list {
+    margin-top: 4px;
+  }
+  /* Dividers match the background in the Figma file. Swap in var(--rule) to make them visible. */
+  details {
+    border-bottom: 1.38px solid var(--cream);
+  }
+  details:first-child {
+    border-top: 1.38px solid var(--cream);
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 62.9px;
+    font-size: 15.5px;
+    font-weight: 500;
+    line-height: 18.25px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    font-weight: 400;
+    font-size: 18px;
+    transition: transform 0.2s;
+  }
+  details[open] summary::after {
+    transform: rotate(45deg);
+  }
+  details p {
+    padding: 0 40px 22px 0;
+    font-size: 14.5px;
+    line-height: 22px;
+  }
+
+  @media (max-width: 1080px) {
+    .lg {
+      display: none;
+    }
+    .hero {
+      grid-template-columns: 1fr 1fr;
+      min-height: 0;
+    }
+    h1 {
+      font-size: clamp(44px, 6vw, 66.5px);
+    }
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .freebie {
+      grid-template-columns: 1fr 260px;
+      padding-right: 0;
+    }
+    .freebie__copy {
+      padding: 0;
+    }
+    .freebie__img img {
+      width: 260px;
+      height: 260px;
+    }
+    .steps {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .faq {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .faq h2 br {
+      display: none;
+    }
+  }
+  @media (max-width: 720px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding-top: 48px;
+    }
+    .hero__img {
+      justify-self: center;
+    }
+    h2 {
+      font-size: 44px;
+      line-height: 1.15;
+    }
+    .grid,
+    .steps {
+      grid-template-columns: 1fr;
+    }
+    .freebie {
+      grid-template-columns: 1fr;
+    }
+    .freebie__img img {
+      width: 100%;
+      height: auto;
+    }
+    .how {
+      padding-top: 100px;
+    }
+    .quote__text {
+      font-size: 28px;
+      line-height: 1.2;
+    }
+  }
+</style>

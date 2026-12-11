@@ -1,0 +1,114 @@
+---
+import Cover from './Cover.astro';
+import { formatPrice, type Product } from '../data/products';
+
+interface Props {
+  product: Product;
+}
+const { product } = Astro.props;
+---
+
+<article class="card" data-category={product.category}>
+  <a href={`/templates/${product.slug}`} class="card__link">
+    <div class="card__media">
+      <Cover product={product} />
+      {product.isNew && <span class="tag">New</span>}
+      {product.compareAtPrice && <span class="tag tag--sale">Sale</span>}
+    </div>
+    <div class="card__meta">
+      <div class="card__row">
+        <p class="card__cat">{product.category} · {product.platform}</p>
+        <p class="price">
+          {product.compareAtPrice && <s>{formatPrice(product.compareAtPrice)}</s>}
+          {formatPrice(product.price)}
+        </p>
+      </div>
+      <h3>{product.name}</h3>
+      <p class="card__tagline">{product.tagline}</p>
+    </div>
+  </a>
+</article>
+
+<style>
+  .card__link {
+    display: flex;
+    flex-direction: column;
+    gap: 12.7px;
+    text-decoration: none;
+  }
+  .card__media {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+  .card__link :global(.cover img) {
+    aspect-ratio: 320 / 400.5;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .card__link:hover :global(.posts),
+  .card__link:hover :global(.cover img) {
+    transform: scale(1.03);
+  }
+  .tag {
+    position: absolute;
+    top: 10px;
+    left: 11.7px;
+    height: 27.5px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    background: var(--cream);
+    font-size: 10.6px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-radius: 17px;
+  }
+  .tag--sale {
+    left: auto;
+    right: 11.7px;
+    background: var(--red);
+    color: var(--cream);
+  }
+  .card__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5px;
+  }
+  .card__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 19px;
+  }
+  .card__cat {
+    font-size: 11.2px;
+    font-weight: 500;
+    line-height: 13.25px;
+    letter-spacing: 0.104em;
+    text-transform: uppercase;
+  }
+  h3 {
+    font-size: 28.4px;
+    line-height: 27.3px;
+    padding-top: 1px;
+  }
+  .card__tagline {
+    font-size: 13.25px;
+    line-height: 19.5px;
+    padding-top: 2px;
+    max-width: 300px;
+  }
+  .price {
+    font-size: 13.8px;
+    font-weight: 700;
+    line-height: 16.25px;
+    white-space: nowrap;
+  }
+  .price s {
+    font-weight: 400;
+    margin-right: 6px;
+    opacity: 0.6;
+  }
+</style>
