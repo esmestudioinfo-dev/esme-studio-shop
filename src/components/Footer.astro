@@ -1,0 +1,141 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import Ticker from './Ticker.astro';
+
+const year = new Date().getFullYear();
+const email = 'esmestudio.info@gmail.com';
+const audiences = ['Medical aesthetics', 'Entrepreneurs', 'Creatives', 'Freelancers', 'Wellness coaches', 'Realtors'];
+---
+
+<footer class="footer">
+  <div class="footer__cols">
+    <p class="footer__about">
+      Esmé Studio creates timeless Canva templates for entrepreneurs, coaches, creatives and influencers, designed to be
+      easy to edit and so polished it looks like you hired a designer.
+    </p>
+    <div class="footer__visit">
+      <h2 class="footer__heading">Follow us</h2>
+      <div class="footer__socials">
+        <a href="https://www.instagram.com/esmestudiotemplates" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><Icon name="instagram" /></a>
+        <a href="https://ca.pinterest.com/esmestudiotemplates" target="_blank" rel="noopener" aria-label="Pinterest (opens in a new tab)"><Icon name="pinterest" /></a>
+      </div>
+      <h2 class="footer__heading">Say hello</h2>
+      <a class="footer__mail" href={`mailto:${email}`}><Icon name="mail" size={18} />{email}</a>
+    </div>
+  </div>
+
+  <a href="/" class="footer__logo" aria-label="Esmé Studio home"><Logo /></a>
+
+  <div class="footer__ticker"><Ticker items={audiences} variant="footer" /></div>
+
+  <div class="footer__bottom">
+    <p>&copy; {year} Esmé Studio. All rights reserved.</p>
+    <p>Templates made with love and care. <em>Always</em>.</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+    padding: 40px 40px 32px;
+    background: var(--ink);
+    color: var(--linen-dark);
+    overflow: hidden;
+  }
+  /* Description, logo and bottom row share one content width, so the logo lines up
+     with the left edge of the description and the right edge of the links */
+  .footer__cols,
+  .footer__logo,
+  .footer__bottom {
+    width: 100%;
+    max-width: var(--max);
+  }
+  .footer__cols,
+  .footer__bottom {
+    display: flex;
+  }
+  .footer__cols {
+    gap: 40px 100px;
+    align-items: flex-start;
+  }
+  .footer__about {
+    flex: 1;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .footer__visit {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .footer__heading {
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .footer__socials {
+    display: flex;
+    gap: 10px;
+  }
+  .footer__socials a,
+  .footer__mail {
+    color: var(--linen-dark);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .footer__socials a:hover,
+  .footer__mail:hover {
+    opacity: 0.7;
+  }
+  .footer__mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .footer__logo {
+    display: block;
+    color: var(--linen);
+  }
+  .footer__logo :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .footer__ticker {
+    width: calc(100% + 80px);
+  }
+  .footer__bottom {
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .footer__bottom em {
+    font-style: italic;
+  }
+
+  @media (max-width: 809px) {
+    .footer {
+      padding: 40px 20px 28px;
+      gap: 36px;
+    }
+    .footer__ticker {
+      width: calc(100% + 40px);
+    }
+    .footer__cols,
+    .footer__bottom {
+      flex-direction: column;
+    }
+    .footer__bottom {
+      align-items: flex-start;
+    }
+  }
+</style>

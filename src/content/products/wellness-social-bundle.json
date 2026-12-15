@@ -1,0 +1,37 @@
+{
+  "title": "Wellness Kit Bundle",
+  "order": 6,
+  "intro": "Twice the templates for months of consistent content",
+  "description": "The Health & Wellness kit expanded to more than 150 templates, so you can plan a full season of posts and stories without repeating yourself. The best value in the shop if Instagram is where your clients find you.",
+  "seoTitle": "Wellness Social Media Post Bundle | 150+ Canva Instagram Templates",
+  "seoDescription": "Social media post bundle for wellness coaches and nutritionists. 150+ modern Canva Instagram templates, stories and carousels with post ideas included.",
+  "price": 49,
+  "categories": [
+    "Bundles",
+    "Wellness"
+  ],
+  "templateCount": "150+ templates",
+  "platform": "Canva",
+  "bestFor": "Wellness coaches and nutritionists who post several times a week",
+  "includes": [
+    "60 Instagram posts (1080 x 1350)",
+    "60 Instagram stories (1080 x 1920)",
+    "6 carousel posts (1080 x 1350)",
+    "Free stock photography included",
+    "PDF with your Canva template link",
+    "Free updates"
+  ],
+  "checkoutUrl": "https://contra.com/payment-link/5lJqdtER-wellness-social-bundle-kit-or-instagram-templates",
+  "cover": "/src/assets/products/wellness-social-bundle/cover.webp",
+  "hover": "/src/assets/products/wellness-social-bundle/hover.webp",
+  "gallery": [
+    "/src/assets/products/wellness-social-bundle/1.webp",
+    "/src/assets/products/wellness-social-bundle/2.webp",
+    "/src/assets/products/wellness-social-bundle/3.webp",
+    "/src/assets/products/wellness-social-bundle/4.webp",
+    "/src/assets/products/wellness-social-bundle/5.webp",
+    "/src/assets/products/wellness-social-bundle/6.webp"
+  ],
+  "isNew": false,
+  "hideFromShop": false
+}

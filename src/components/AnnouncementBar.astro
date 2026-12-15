@@ -1,0 +1,35 @@
+---
+const message = 'New templates dropping soon';
+---
+
+<div class="announce">
+  <svg viewBox="0 0 9.988 9.71" aria-hidden="true"><path d="M 1.744 9.71 L 2.973 5.985 L 0 3.963 L 3.686 3.963 L 4.994 0 L 6.302 3.963 L 9.988 3.963 L 7.015 5.985 L 8.244 9.71 L 4.994 7.372 Z" /></svg>
+  <p>{message}</p>
+  <svg viewBox="0 0 9.988 9.71" aria-hidden="true"><path d="M 1.744 9.71 L 2.973 5.985 L 0 3.963 L 3.686 3.963 L 4.994 0 L 6.302 3.963 L 9.988 3.963 L 7.015 5.985 L 8.244 9.71 L 4.994 7.372 Z" /></svg>
+</div>
+
+<style>
+  .announce {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 10px 20px;
+    background: var(--red);
+    color: var(--linen);
+    text-transform: uppercase;
+    line-height: 1.2;
+    text-align: center;
+  }
+  svg {
+    width: 10px;
+    height: 10px;
+    flex: none;
+    fill: var(--linen);
+  }
+  @media (max-width: 809px) {
+    .announce {
+      font-size: 13px;
+    }
+  }
+</style>
