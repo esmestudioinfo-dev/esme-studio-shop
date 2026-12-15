@@ -1,0 +1,73 @@
+---
+// Endless scrolling row (Framer ticker effect: 30px per second, slows to 30% on hover)
+interface Props {
+  items: string[];
+  variant?: 'red' | 'footer';
+  speed?: number;
+}
+const { items, variant = 'red', speed = 30 } = Astro.props;
+---
+
+<div class={`ticker ticker--${variant}`} data-speed={speed}>
+  <div class="ticker__track">
+    <div class="ticker__group">
+      {
+        items.map((item) => (
+          <>
+            <span class="ticker__item">{item}</span>
+            <span class="ticker__dot" aria-hidden="true" />
+          </>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .ticker--red {
+    background: var(--red);
+    color: var(--linen);
+    padding: 20px 0;
+  }
+  .ticker--red .ticker__group {
+    gap: 40px;
+    padding-right: 40px;
+  }
+  .ticker--red .ticker__item {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1;
+    text-transform: capitalize;
+    white-space: nowrap;
+  }
+  .ticker--red .ticker__dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--linen);
+  }
+
+  .ticker--footer {
+    color: var(--linen);
+    border-top: 1px solid var(--linen);
+    border-bottom: 1px solid var(--linen);
+    padding: 10px 0;
+  }
+  .ticker--footer .ticker__group {
+    gap: 12px;
+    padding-right: 12px;
+  }
+  .ticker--footer .ticker__item {
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1;
+    text-transform: capitalize;
+    white-space: nowrap;
+  }
+  .ticker--footer .ticker__dot {
+    width: 3px;
+    height: 4px;
+    background: var(--linen);
+  }
+</style>
