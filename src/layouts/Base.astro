@@ -1,0 +1,119 @@
+---
+import '@fontsource/stix-two-text/400.css';
+import '@fontsource/stix-two-text/400-italic.css';
+import '@fontsource/stix-two-text/500.css';
+import '@fontsource/stix-two-text/500-italic.css';
+import '../styles/global.css';
+import AnnouncementBar from '../components/AnnouncementBar.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title = 'Esmé Studio | Timeless Canva templates for Instagram',
+  description = 'Instagram Canva kits with vintage charm and modern simplicity, for entrepreneurs, coaches, creatives and influencers. Templates so good, it looks like you hired a designer.',
+  image,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,700,400i&display=swap"
+    />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <AnnouncementBar />
+    <Nav />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      // Entrance animations: "mount" plays on load, "view" plays when scrolled into view
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const els = document.querySelectorAll<HTMLElement>('[data-appear]');
+      const show = (el: HTMLElement) => el.classList.add('is-in');
+      if (reduce || !('IntersectionObserver' in window)) {
+        els.forEach(show);
+      } else {
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() =>
+            document.querySelectorAll<HTMLElement>('[data-appear="mount"]').forEach(show),
+          ),
+        );
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (!e.isIntersecting) continue;
+              const el = e.target as HTMLElement;
+              // A group target reveals all its children together (Framer "scroll target")
+              if (el.dataset.appearGroup !== undefined) {
+                el.querySelectorAll<HTMLElement>('[data-appear="group"]').forEach(show);
+              } else {
+                show(el);
+              }
+              io.unobserve(el);
+            }
+          },
+          { threshold: 0.2, rootMargin: '0px 0px -5% 0px' },
+        );
+        document.querySelectorAll<HTMLElement>('[data-appear="view"], [data-appear-group]').forEach((el) => io.observe(el));
+      }
+
+      // Tickers: duplicate content to fill the row, then slide at a fixed speed (px per second)
+      document.querySelectorAll<HTMLElement>('.ticker').forEach((ticker) => {
+        const track = ticker.querySelector<HTMLElement>('.ticker__track');
+        const group = track?.querySelector<HTMLElement>('.ticker__group');
+        if (!track || !group) return;
+        const speed = Number(ticker.dataset.speed || 30);
+        const build = () => {
+          track.querySelectorAll('[data-clone]').forEach((c) => c.remove());
+          const w = group.offsetWidth;
+          if (!w) return;
+          const copies = Math.ceil(ticker.offsetWidth / w) + 1;
+          for (let i = 0; i < copies; i++) {
+            const c = group.cloneNode(true) as HTMLElement;
+            c.dataset.clone = '';
+            c.setAttribute('aria-hidden', 'true');
+            track.appendChild(c);
+          }
+          track.getAnimations().forEach((a) => a.cancel());
+          if (reduce) return;
+          const anim = track.animate([{ transform: 'translateX(0)' }, { transform: `translateX(-${w}px)` }], {
+            duration: (w / speed) * 1000,
+            iterations: Infinity,
+          });
+          ticker.onmouseenter = () => (anim.playbackRate = 0.3);
+          ticker.onmouseleave = () => (anim.playbackRate = 1);
+        };
+        document.fonts.ready.then(build);
+        let t: number;
+        window.addEventListener('resize', () => {
+          clearTimeout(t);
+          t = window.setTimeout(build, 200);
+        });
+      });
+    </script>
+  </body>
+</html>

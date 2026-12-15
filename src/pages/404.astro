@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Page not found | Esmé Studio">
+  <section class="wrap nf">
+    <h1>This page wandered off</h1>
+    <p>The kit you were looking for may have moved or been renamed.</p>
+    <a href="/#products" class="btn">Back to the shop</a>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    text-align: center;
+    padding: 140px 0 140px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(44px, 6vw, 72px);
+    margin-bottom: 16px;
+  }
+  p {
+    
+    margin-bottom: 30px;
+  }
+</style>
