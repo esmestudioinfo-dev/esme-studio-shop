@@ -89,7 +89,7 @@ const related = products
 
         {
           ready ? (
-            <a href={product.checkoutUrl} class="btn btn--buy" rel="noopener">{buyLabel}</a>
+            <a href={product.checkoutUrl} class="btn btn--buy" target="_blank" rel="noopener">{buyLabel}</a>
           ) : (
             <span class="btn btn--buy is-disabled" aria-disabled="true">{buyLabel}</span>
           )
@@ -129,7 +129,7 @@ const related = products
       <strong>{product.title}</strong>
       <span>{formatPrice(product.price)}</span>
     </div>
-    {ready ? <a href={product.checkoutUrl} class="btn" rel="noopener">{isFree ? 'Get it free' : 'Buy now'}</a> : <span class="btn is-disabled">Coming soon</span>}
+    {ready ? <a href={product.checkoutUrl} class="btn" target="_blank" rel="noopener">{isFree ? 'Get it free' : 'Buy now'}</a> : <span class="btn is-disabled">Coming soon</span>}
   </div>
 </Base>
 
